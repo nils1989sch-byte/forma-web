@@ -1,5 +1,5 @@
 // Forma offline: die App-Dateien kommen aus dem Zwischenspeicher, neue Versionen werden im Hintergrund geholt.
-const VERSION = '1.11.0-mxnhizra';
+const VERSION = '1.12.0-mxnkrg5t';
 const CACHE = 'forma-' + VERSION;
 const CORE = ['./', 'index.html', 'app.js', 'style.css', 'manifold.wasm', 'logo.svg', 'icon.png', 'icon-180.png', 'manifest.webmanifest', 'viewer.js'];
 self.addEventListener('install', (e) => {
