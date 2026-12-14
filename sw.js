@@ -1,22 +1,10 @@
-// Forma offline: die App-Dateien kommen aus dem Zwischenspeicher, neue Versionen werden im Hintergrund geholt.
-const VERSION = '1.12.0-mxnkrg5t';
-const CACHE = 'forma-' + VERSION;
-const CORE = ['./', 'index.html', 'app.js', 'style.css', 'manifold.wasm', 'logo.svg', 'icon.png', 'icon-180.png', 'manifest.webmanifest', 'viewer.js'];
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
-});
+// Forma ist nach /forma/ umgezogen: dieser Service Worker räumt den alten Zwischenspeicher weg
+// und schickt offene Fenster zur neuen Adresse.
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('forma-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  if (req.headers.has('range')) return; // Videos mit Teil-Anfragen direkt laden
-  e.respondWith(caches.open(CACHE).then(async (c) => {
-    const hit = await c.match(req, { ignoreSearch: true });
-    if (hit) return hit;
-    const res = await fetch(req);
-    if (res.ok && res.status === 200) c.put(req, res.clone());
-    return res;
-  }).catch(() => caches.match('index.html')));
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) await caches.delete(k);
+    await self.registration.unregister();
+    for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate('https://nils1989sch-byte.github.io/forma/');
+  })());
 });

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma ist umgezogen</title>
+<meta http-equiv="refresh" content="0; url=https://nils1989sch-byte.github.io/forma/">
+<style>body{font:16px system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0;color:#223}a{color:#2563eb}</style>
+</head><body><p>Forma ist umgezogen: <a href="https://nils1989sch-byte.github.io/forma/">nils1989sch-byte.github.io/forma</a></p>
+<script>
+// alten Offline-Speicher entfernen, dann weiter zur neuen Adresse
+(async () => {
+  try { const regs = await navigator.serviceWorker?.getRegistrations?.() || []; for (const r of regs) await r.unregister(); } catch (e) {}
+  try { for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
+  location.replace('https://nils1989sch-byte.github.io/forma/');
+})();
+</script></body></html>

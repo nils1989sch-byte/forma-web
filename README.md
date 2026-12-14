@@ -1,5 +1,5 @@
-# Forma Web
+# Forma Web (umgezogen)
 
-Web- und iPad-Fassung von Forma. Läuft unter https://nils1989sch-byte.github.io/forma-web/
+Forma liegt jetzt unter https://github.com/nils1989sch-byte/forma, die Web-Fassung unter https://nils1989sch-byte.github.io/forma/.
 
-Auf dem iPad in Safari öffnen, dann Teilen und „Zum Home-Bildschirm“.
+Dieses Repository leitet nur noch weiter und versorgt ältere Windows-Versionen (1.12) einmalig mit dem Update auf die neue Adresse (update/latest.yml).
